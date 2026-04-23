@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Jonas Tiles</title>
+<style>
+body{margin:0;background:black;color:white;text-align:center;font-family:Arial}
+#game{width:320px;height:520px;margin:auto;border:2px solid white;position:relative;overflow:hidden}
+.tile{position:absolute;width:100%;height:80px;background:white;top:-80px}
+button{padding:10px;margin:10px}
+</style>
+</head>
+<body>
+
+<h2>🎹 Jonas Tiles</h2>
+<button onclick="start()">START</button>
+<div id="game"></div>
+
+<script>
+let run=false;
+const game=document.getElementById("game");
+
+function tile(){
+ let t=document.createElement("div");
+ t.className="tile";
+ let y=-80;
+ t.style.top=y+"px";
+ t.onclick=()=>t.remove();
+ game.appendChild(t);
+
+ let move=setInterval(()=>{
+ if(!run)return;
+ y+=3;
+ t.style.top=y+"px";
+ if(y>520){t.remove();clearInterval(move);}
+ },10);
+}
+
+function start(){
+ run=true;
+ setInterval(()=>{if(run)tile()},500);
+}
+</script>
+
+</body>
+</html>
